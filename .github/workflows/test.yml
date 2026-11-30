@@ -17,7 +17,7 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.3
+          php-version: 8.5
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, bcmath, intl, gd, exif, iconv, fileinfo
       - run: composer install
       - run: "parallel ::: 'vendor/bin/pint --test' 'vendor/bin/phpstan --no-interaction --no-ansi'"
@@ -25,20 +25,19 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        package:
-          - php: 8.3
-            laravel: ^12.0
+        php: ['8.3', '8.5']
+        laravel: [^12.0, ^13.0]
         stability: [prefer-lowest, prefer-stable]
     runs-on: ubuntu-latest
-    name: P${{ matrix.package.php }}L${{ matrix.package.laravel }} - ${{ matrix.stability }}
+    name: P${{ matrix.php }}L${{ matrix.laravel }} - ${{ matrix.stability }}
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.ref || github.ref }}
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.package.php }}
+          php-version: ${{ matrix.php }}
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, bcmath, intl, gd, exif, iconv, fileinfo
-      - run: composer require "laravel/framework:${{ matrix.package.laravel }}" --no-interaction --no-update
+      - run: composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
       - run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction
       - run: vendor/bin/phpunit --coverage-text
