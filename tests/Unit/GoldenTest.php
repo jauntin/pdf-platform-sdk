@@ -23,18 +23,20 @@ use Jauntin\PdfPlatformSdk\Template\CreateTemplateRequest;
 use Jauntin\PdfPlatformSdk\Template\CreateTemplateRequestData;
 use Jauntin\PdfPlatformSdk\Template\Module\ModuleRequestData;
 use Jauntin\PdfPlatformSdk\Tests\TestCase;
+use Spatie\Snapshots\MatchesSnapshots;
 
 /**
  * Golden baseline: every public request runs through the real Client against
  * Http::fake. The wire requests and parsed responses must match
- * tests/Fixtures/golden.json byte for byte on every supported PHP/Laravel.
- * Regenerate only on an intended change: UPDATE_GOLDEN=1 vendor/bin/phpunit.
+ * the text snapshot byte for byte on every supported PHP/Laravel. Text, not JSON
+ * snapshot: JSON snapshot compare ignores key order and 1.0 vs 1.
+ * Update only on an intended change: UPDATE_SNAPSHOTS=true vendor/bin/phpunit.
  */
 class GoldenTest extends TestCase
 {
-    private const LOCATION = 'https://pdf.test';
+    use MatchesSnapshots;
 
-    private const FIXTURE = __DIR__.'/../Fixtures/golden.json';
+    private const LOCATION = 'https://pdf.test';
 
     public function test_wire_format_matches_golden_baseline(): void
     {
@@ -87,16 +89,10 @@ class GoldenTest extends TestCase
             'get_document_links' => (new GetDocumentLinksRequest($client))->request(new GetDocumentLinksRequestData(['id' => 'doc-1']))->toArray(),
         ];
 
-        $actual = json_encode([
+        $this->assertMatchesTextSnapshot(json_encode([
             'requests' => Http::recorded()->map(fn (array $pair) => self::wire($pair[0]))->all(),
             'responses' => $responses,
-        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR)."\n";
-
-        if (getenv('UPDATE_GOLDEN')) {
-            file_put_contents(self::FIXTURE, $actual);
-        }
-
-        $this->assertSame(file_get_contents(self::FIXTURE), $actual);
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR)."\n");
     }
 
     /**

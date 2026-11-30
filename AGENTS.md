@@ -25,4 +25,6 @@ Run inside app container at `/workspace/pdf-platform-sdk`. No composer scripts, 
 
 Tests never hit real service. `Client` tests fake HTTP with `Http::fake`. `Request` tests mock `Client` with Mockery.
 
+`GoldenTest` pin wire requests and parsed responses to text snapshot in `tests/Unit/__snapshots__/` (`spatie/phpunit-snapshot-assertions`). Text snapshot keep exact bytes, JSON snapshot would ignore key order and `1.0` vs `1`. Red after intended change: run `UPDATE_SNAPSHOTS=true vendor/bin/phpunit`, review snapshot diff in PR. CI set `CREATE_SNAPSHOTS=false`: missing snapshot fail, not pass.
+
 CI run PHPUnit with both `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow. On PRs, CI run Pint, push fix commit — pull before push again.

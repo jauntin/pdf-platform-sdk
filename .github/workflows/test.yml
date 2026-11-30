@@ -40,4 +40,4 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, bcmath, intl, gd, exif, iconv, fileinfo
       - run: composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
       - run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction
-      - run: vendor/bin/phpunit --coverage-text
+      - run: CREATE_SNAPSHOTS=false vendor/bin/phpunit --coverage-text
