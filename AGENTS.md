@@ -1,6 +1,6 @@
 # PDF Platform SDK
 
-Laravel package wrap PDF Platform HTTP API (`platform` repo, local API on port 8010). Create templates, create documents, get document + links. Consumer apps (`gatherguard/backend`, `gbli-events/backend`, `basicare-plus/backend`, `accident-and-health-microservice`) install from GitHub VCS with `^4.0.0`. Breaking change = new major tag for all four.
+Laravel package wrap PDF Platform HTTP API (`platform` repo). Create templates, create documents, get document + links. Consumer apps (`gatherguard/backend`, `gbli-events/backend`, `basicare-plus/backend`, `accident-and-health-microservice`) install from GitHub VCS with caret constraint on major. Breaking change = new major tag + constraint bump in all four.
 
 ## Request flow
 
@@ -13,13 +13,11 @@ Laravel package wrap PDF Platform HTTP API (`platform` repo, local API on port 8
 
 ## Commands
 
-Run inside app container at `/workspace/pdf-platform-sdk`. No composer scripts, call binaries direct:
+No composer scripts, call binaries direct:
 
 - `vendor/bin/phpunit`
 - `vendor/bin/pint --test`
 - `vendor/bin/phpstan` (level 8 on `src`)
-
-`composer.lock` and `vendor/` gitignored. "Composer detected issues in your platform" error = `vendor/` built on different PHP. Run `composer update` in container.
 
 ## Tests and CI
 
