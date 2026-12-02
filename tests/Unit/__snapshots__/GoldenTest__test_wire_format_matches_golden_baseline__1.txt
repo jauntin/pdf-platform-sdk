@@ -1,0 +1,135 @@
+{
+    "requests": [
+        {
+            "method": "POST",
+            "url": "https://pdf.test/oauth/token",
+            "accept": [
+                "application/json"
+            ],
+            "content_type": [
+                "application/json"
+            ],
+            "authorization": [],
+            "body": "{\"grant_type\":\"client_credentials\",\"client_id\":\"client-id\",\"client_secret\":\"client-secret\"}"
+        },
+        {
+            "method": "POST",
+            "url": "https://pdf.test/api/v1/templates",
+            "accept": [
+                "application/json"
+            ],
+            "content_type": [
+                "application/json"
+            ],
+            "authorization": [
+                "Bearer tok-1"
+            ],
+            "body": "{\"id\":\"tpl-1\",\"modules\":[{\"id\":\"m1\",\"type\":\"blade\",\"data\":\"<p>{{ $name }}<\\/p>\"}]}"
+        },
+        {
+            "method": "POST",
+            "url": "https://pdf.test/api/v1/documents",
+            "accept": [
+                "application/json"
+            ],
+            "content_type": [
+                "application/json"
+            ],
+            "authorization": [
+                "Bearer tok-1"
+            ],
+            "body": "{\"template_id\":\"tpl-1\",\"path\":\"out\\/doc-1.pdf\",\"modules\":[{\"id\":\"m1\",\"variables\":{\"name\":\"Jane\",\"city\":\"Z\\u00fcrich\"}},{\"id\":\"m2\",\"data_placements\":[{\"type\":\"text\",\"page\":1,\"data\":\"Hello\",\"x\":10,\"y\":20.5,\"font\":\"Helvetica\",\"font_style\":\"B\",\"font_size\":12,\"color\":[0,0,255],\"alpha\":0.5,\"angle\":0},{\"type\":\"cell\",\"page\":2,\"data\":\"Cell\",\"x\":1,\"y\":2,\"width\":30,\"height\":5.25,\"border\":1,\"alignment\":\"C\"},{\"type\":\"image\",\"page\":1,\"data\":\"data:image\\/png;base64,AAAA\",\"x\":0,\"y\":0,\"width\":50,\"height\":50}]},{\"id\":\"m3\",\"document\":\"doc-0\",\"path\":\"in\\/doc-0.pdf\"}],\"data_placements\":[{\"type\":\"text\",\"page\":1,\"data\":\"raw array placement\",\"x\":1,\"y\":1}]}"
+        },
+        {
+            "method": "GET",
+            "url": "https://pdf.test/api/v1/documents/doc-1",
+            "accept": [
+                "application/json"
+            ],
+            "content_type": [
+                "application/json"
+            ],
+            "authorization": [
+                "Bearer tok-1"
+            ],
+            "body": ""
+        },
+        {
+            "method": "GET",
+            "url": "https://pdf.test/api/v1/documents/doc-1/links",
+            "accept": [
+                "application/json"
+            ],
+            "content_type": [
+                "application/json"
+            ],
+            "authorization": [
+                "Bearer tok-1"
+            ],
+            "body": ""
+        }
+    ],
+    "responses": {
+        "create_template": {
+            "id": "tpl-1",
+            "modules": [
+                {
+                    "id": "m1",
+                    "template_id": "tpl-1",
+                    "type": "blade",
+                    "data": "<p>{{ $name }}</p>"
+                }
+            ]
+        },
+        "create_document": {
+            "id": "doc-1",
+            "template_id": "tpl-1",
+            "status": "pending",
+            "path": "out/doc-1.pdf",
+            "modules": [
+                {
+                    "id": "m1",
+                    "variables": {
+                        "name": "Jane"
+                    }
+                }
+            ],
+            "data_placements": [
+                {
+                    "type": "text",
+                    "page": 1,
+                    "data": "x",
+                    "x": 1.5,
+                    "y": 2
+                }
+            ]
+        },
+        "get_document": {
+            "id": "doc-1",
+            "template_id": "tpl-1",
+            "status": "completed",
+            "path": "out/doc-1.pdf",
+            "modules": [
+                {
+                    "id": "m1",
+                    "variables": {
+                        "name": "Jane"
+                    }
+                }
+            ],
+            "data_placements": [
+                {
+                    "type": "text",
+                    "page": 1,
+                    "data": "x",
+                    "x": 1.5,
+                    "y": 2
+                }
+            ]
+        },
+        "get_document_links": {
+            "url": "https://s3.test/doc-1.pdf",
+            "status": "completed"
+        }
+    }
+}
